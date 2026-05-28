@@ -122,7 +122,7 @@ function Contact() {
         </section>
 
         <ResumeCTA
-          description="If you need a quick overview before reaching out, grab the placeholder resume or use the contact page."
+          description="If you want a quick overview before reaching out, use the resume download or continue through this contact page."
         />
       </div>
     </section>

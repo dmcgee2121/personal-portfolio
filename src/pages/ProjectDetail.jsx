@@ -90,7 +90,7 @@ function ProjectDetail() {
                 </Link>
               )
             ) : (
-              <span className="project-link project-link-muted">Live site coming soon.</span>
+              <span className="project-link project-link-muted">No external link added.</span>
             )}
             <Link className="button button-secondary" to="/projects">
               Back to Projects
@@ -105,67 +105,101 @@ function ProjectDetail() {
             <p>{caseStudy.problem}</p>
           </article>
 
+          {caseStudy.audience?.length ? (
+            <article className="card project-detail-card">
+              <p className="card-label">Audience</p>
+              <h3>Who this is designed for</h3>
+              <ul className="project-detail-list">
+                {caseStudy.audience.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
+
           <article className="card project-detail-card">
             <p className="card-label">My role</p>
             <h3>How I approached the build</h3>
             <p>{caseStudy.role}</p>
           </article>
 
-          <article className="card project-detail-card">
-            <p className="card-label">Tech used</p>
-            <h3>Tools and stack</h3>
-            <ul className="tag-list" aria-label={`${caseStudy.title} tech stack`}>
-              {caseStudy.tech.map((item) => (
-                <li key={item} className="tag">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
+          {caseStudy.tech?.length ? (
+            <article className="card project-detail-card">
+              <p className="card-label">Tech used</p>
+              <h3>Tools and stack</h3>
+              <ul className="tag-list" aria-label={`${caseStudy.title} tech stack`}>
+                {caseStudy.tech.map((item) => (
+                  <li key={item} className="tag">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
 
-          <article className="card project-detail-card">
-            <p className="card-label">Key features</p>
-            <h3>What the build emphasizes</h3>
-            <ul className="project-detail-list">
-              {caseStudy.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </article>
+          {caseStudy.features?.length ? (
+            <article className="card project-detail-card">
+              <p className="card-label">{caseStudy.featureLabel || 'Key features'}</p>
+              <h3>{caseStudy.featureHeading || 'What the build emphasizes'}</h3>
+              <ul className="project-detail-list">
+                {caseStudy.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
 
-          <article className="card project-detail-card project-gallery-card">
-            <p className="card-label">Screenshot gallery</p>
-            <h3>{caseStudy.title} interface snapshots</h3>
-            <div className="project-screenshot-gallery">
-              {caseStudy.gallery.map((shot) => (
-                <ScreenshotCard
-                  key={shot.title}
-                  shot={shot}
-                  projectTitle={caseStudy.title}
-                />
-              ))}
-            </div>
-          </article>
+          {caseStudy.demonstrates?.length ? (
+            <article className="card project-detail-card project-demonstrates-card">
+              <p className="card-label">Employer readiness</p>
+              <h3>What this project demonstrates</h3>
+              <ul className="project-demonstrates-list">
+                {caseStudy.demonstrates.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
 
-          <article className="card project-detail-card">
-            <p className="card-label">What I learned</p>
-            <h3>Lessons from the project</h3>
-            <ul className="project-detail-list">
-              {caseStudy.learned.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
+          {caseStudy.gallery?.length ? (
+            <article className="card project-detail-card project-gallery-card">
+              <p className="card-label">Screenshot gallery</p>
+              <h3>{caseStudy.title} interface snapshots</h3>
+              <div className="project-screenshot-gallery">
+                {caseStudy.gallery.map((shot) => (
+                  <ScreenshotCard
+                    key={shot.title}
+                    shot={shot}
+                    projectTitle={caseStudy.title}
+                  />
+                ))}
+              </div>
+            </article>
+          ) : null}
 
-          <article className="card project-detail-card">
-            <p className="card-label">Next improvements</p>
-            <h3>Where the project can go next</h3>
-            <ul className="project-detail-list">
-              {caseStudy.nextSteps.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
+          {caseStudy.learned?.length ? (
+            <article className="card project-detail-card">
+              <p className="card-label">What I learned</p>
+              <h3>Lessons from the project</h3>
+              <ul className="project-detail-list">
+                {caseStudy.learned.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
+
+          {caseStudy.nextSteps?.length ? (
+            <article className="card project-detail-card">
+              <p className="card-label">Next improvements</p>
+              <h3>Where the project can go next</h3>
+              <ul className="project-detail-list">
+                {caseStudy.nextSteps.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ) : null}
         </div>
 
         <section className="card project-nav-strip" aria-label="More case studies">

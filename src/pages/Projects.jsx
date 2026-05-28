@@ -21,7 +21,7 @@ function Projects() {
           <SectionTitle
             eyebrow="Projects"
             title="Selected projects and concepts."
-            description="Browse Slotzy and ShopOra as featured builds, with QuickBite and Personal Portfolio still in progress."
+            description="Slotzy and ShopOra are the two anchor projects, followed by QuickBite (Coming Soon) and the supporting Personal Portfolio build."
           />
 
           <article className="card page-card projects-summary">

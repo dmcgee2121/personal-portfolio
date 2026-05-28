@@ -34,7 +34,7 @@ const contactLinks = [
 
 function Home() {
   const featuredProjects = projects.filter((project) => project.featured)
-  const secondaryProjects = projects.filter((project) => project.slug === 'quickbite')
+  const secondaryProjects = projects.filter((project) => !project.featured)
 
   return (
     <>
@@ -101,7 +101,7 @@ function Home() {
         <div className="site-container">
           <SectionTitle
             eyebrow="Featured Projects"
-            title="Selected projects and concepts."
+            title="Featured work ready for employer review."
             description="Slotzy and ShopOra are my main focus projects, with QuickBite currently in a coming-soon phase."
           />
 
@@ -141,7 +141,7 @@ function Home() {
       </section>
 
       <ResumeCTA
-        description="Download a resume placeholder or contact me if you want the fuller background in a quicker format."
+        description="Download my resume or reach out directly if you would like a faster overview of my background and project work."
       />
 
       <ContactCTA email="dmcgee2121@gmail.com" links={contactLinks} />

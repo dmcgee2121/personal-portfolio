@@ -1,16 +1,16 @@
 export const projects = [
   {
     slug: 'slotzy',
-    title: 'Slotzy',
+    title: 'Slotzy — Barber Booking Prototype',
     description:
-      'A one-stop shop for solo barbers and barbershop owners to let customers book appointments seamlessly.',
-    tags: ['React', 'Scheduling', 'Booking UX'],
-    status: 'Featured Project (In Progress)',
-    type: 'Service',
+      'A Booksy/Square-style appointment booking prototype for barbershops, pairing public client booking with owner and barber operational tools.',
+    tags: ['Vanilla JavaScript', 'Node.js', 'Scheduling UX'],
+    status: 'Prototype / Pilot-ready build in progress',
+    type: 'Booking',
     featured: true,
     image: {
-      label: 'Slotzy owner dashboard',
-      accent: 'Primary Focus',
+      label: 'Public booking and shop operations',
+      accent: 'Anchor Project',
     },
     actions: [
       {
@@ -27,16 +27,16 @@ export const projects = [
   },
   {
     slug: 'shopora',
-    title: 'ShopOra',
+    title: 'ShopOra — React Ecommerce Storefront & Admin Dashboard',
     description:
-      'A full ecommerce clothing shopping experience built around practical storefront and admin workflows.',
-    tags: ['React', 'Ecommerce', 'UI/UX'],
-    status: 'Featured Project (In Progress)',
+      'A standalone ecommerce storefront with buyer shopping flows, customer account pages, order history, and an admin console for store operations.',
+    tags: ['React', 'Vite', 'Ecommerce UX'],
+    status: 'Deployed portfolio/demo project. Active development and polish ongoing.',
     type: 'Ecommerce',
     featured: true,
     image: {
-      label: 'ShopOra storefront',
-      accent: 'Primary Focus',
+      label: 'Storefront and admin workflows',
+      accent: 'Anchor Project',
     },
     actions: [
       {
@@ -55,14 +55,14 @@ export const projects = [
     slug: 'quickbite',
     title: 'QuickBite',
     description:
-      'A restaurant website and ordering app concept for delivery and pickup. For now, it remains a website until it is ready to evolve into an app-like experience.',
-    tags: ['React', 'Mobile-First', 'Ordering UX'],
+      'QuickBite is a restaurant website and ordering app concept for delivery and pickup orders. It is currently being shaped as a website first, with plans to grow into a more app-like ordering experience later.',
+    tags: ['Restaurant Concept', 'Ordering UX', 'Website First'],
     status: 'Coming Soon',
     type: 'Restaurant',
     featured: false,
     image: {
       label: 'QuickBite concept',
-      accent: 'In Progress',
+      accent: 'Coming Soon',
     },
     actions: [
       {
@@ -81,14 +81,14 @@ export const projects = [
     slug: 'personal-portfolio',
     title: 'Personal Portfolio',
     description:
-      'A React and Vite portfolio built to organize professional experience, projects, and career direction in one employer-facing site.',
-    tags: ['Portfolio', 'React', 'Design System'],
-    status: 'Supporting Project (In Progress)',
+      'A supporting React and Vite site system built to organize professional experience, project case studies, and employer-facing contact paths.',
+    tags: ['Portfolio System', 'React', 'Vite'],
+    status: 'Supporting Project / In Progress',
     type: 'Portfolio',
     featured: false,
     image: {
-      label: 'Portfolio foundation',
-      accent: 'In Progress',
+      label: 'Portfolio case study system',
+      accent: 'Supporting Project',
     },
     actions: [
       {

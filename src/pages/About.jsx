@@ -46,7 +46,7 @@ function About() {
           />
 
           <div className="about-lead card">
-            <div className="about-profile" aria-label="Profile image placeholder">
+            <div className="about-profile" aria-label="Profile initials">
               <div className="about-profile-initials">DM</div>
             </div>
 
