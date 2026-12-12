@@ -112,31 +112,6 @@ export const projectCaseStudies = {
         image: '/images/projects/shopora/shopora-admin-customers.png',
         alt: 'ShopOra admin customer management screen',
       },
-      {
-        title: 'Product Detail',
-        description:
-          'Placeholder for product information, trust cues, cart behavior, and recommendations.',
-      },
-      {
-        title: 'Cart',
-        description:
-          'Placeholder for cart persistence, quantity controls, subtotal calculation, and stock-aware behavior.',
-      },
-      {
-        title: 'Order Confirmation',
-        description:
-          'Placeholder for the post-checkout order confirmation experience.',
-      },
-      {
-        title: 'Account Dashboard',
-        description:
-          'Placeholder for customer account, saved items, and order history views.',
-      },
-      {
-        title: 'Mobile Home',
-        description:
-          'Placeholder for the mobile storefront homepage once that screenshot is ready.',
-      },
     ],
     learned: [
       'Larger ecommerce apps require more structure than simple static sites.',
@@ -185,59 +160,12 @@ export const projectCaseStudies = {
       type: 'contact',
     },
   },
-  'personal-portfolio': {
-    title: 'Personal Portfolio',
-    status: 'Supporting Project / In Progress',
-    overview:
-      'Built with React and Vite to organize my professional experience, project case studies, career direction, and technical growth in one employer-facing site.',
-    problem:
-      'I needed a clear, professional site that shows my work, learning direction, and contact path in one place without making the portfolio itself more prominent than the anchor projects.',
-    role:
-      'I designed and built the portfolio structure, content hierarchy, routing, and data-driven case study system to make the site easy for employers to scan quickly.',
-    tech: ['React', 'Vite', 'React Router', 'JavaScript', 'CSS'],
-    features: [
-      'Route-based pages for a cleaner portfolio structure',
-      'Data-driven sections for skills, projects, experience, and case studies',
-      'Responsive layout with subtle interaction states',
-      'Theme toggle, mobile nav, and front-end contact workflow',
-    ],
-    demonstrates: [
-      'Portfolio information architecture for employer review',
-      'Reusable data-driven project and case study content',
-      'Responsive UI polish across home, project, experience, and contact pages',
-    ],
-    gallery: [
-      {
-        title: 'Homepage layout',
-        description: 'Screenshots planned: portfolio home page layout.',
-      },
-      {
-        title: 'Project and experience sections',
-        description: 'Screenshots planned: project and experience sections.',
-      },
-      {
-        title: 'Mobile presentation',
-        description: 'Screenshots planned: mobile presentation.',
-      },
-    ],
-    learned: [
-      'How to turn a broad professional background into a focused web narrative.',
-      'How route structure and consistent components improve a portfolio experience.',
-      'How design tokens and reusable sections help a site stay organized.',
-    ],
-    nextSteps: [
-      'Add polished screenshots of key pages.',
-      'Continue refining messaging and employer-facing content flow.',
-      'Expand integrations for real contact and workflow tracking later.',
-    ],
-  },
 }
 
 export const projectCaseStudyOrder = [
   { slug: 'slotzy', title: 'Slotzy' },
   { slug: 'shopora', title: 'ShopOra' },
   { slug: 'quickbite', title: 'QuickBite' },
-  { slug: 'personal-portfolio', title: 'Personal Portfolio' },
 ]
 
 export function getProjectCaseStudy(slug) {

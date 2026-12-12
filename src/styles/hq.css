@@ -254,3 +254,18 @@
 .lightbox-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) { .gallery-thumb, .gallery-thumb:hover { transition: none; transform: none; } }
+
+/* ---------- Phase 3 pages ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.timeline-bullets { padding-left: 1.1rem; margin: 0.5rem 0 0; display: grid; gap: 0.35rem; font-size: var(--font-size-sm); }
+.timeline-bullets li::marker { color: var(--mint); }
+.exp-independent { margin: 2.5rem 0; }
+.tech-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1rem; }
+.tech-panel .chip-row { margin-top: 0.75rem; }
+.tech-blurb { margin: 0; color: var(--color-text); font-weight: 600; }
+.tech-used { margin: 1rem 0 0; font-size: var(--font-size-sm); }
+.projects-group-title { margin: 2.5rem 0 1rem; font-size: var(--font-size-xl); color: var(--color-text); letter-spacing: -0.01em; }
+.contact-message-error { color: #fca5a5; }
+:root[data-theme='light'] .contact-message-error { color: #b91c1c; }
+.contact-message a { text-decoration: underline; }
+.about-layout > .section-heading, .about-layout > .tech-showcase { margin-top: 3rem; }

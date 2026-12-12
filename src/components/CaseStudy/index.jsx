@@ -93,6 +93,12 @@ export default function CaseStudy({ slug }) {
         </div>
       </Section>
 
+      {cs.highlight ? (
+        <Section id="highlight" eyebrow={cs.highlight.eyebrow} title={cs.highlight.title}>
+          <Reveal className="card card-feature cs-highlight"><p>{cs.highlight.text}</p></Reveal>
+        </Section>
+      ) : null}
+
       <Section id="features" eyebrow="What’s built" title="Implemented functionality.">
         <div className="cs-feature-grid">
           {cs.featureGroups.map((g, i) => (

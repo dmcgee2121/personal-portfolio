@@ -23,6 +23,14 @@
     <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
+    <!-- Netlify Forms needs a static copy of the form so it can detect it at build time. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="project" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <noscript>Donavan McGee — software product founder. Please enable JavaScript to view this site.</noscript>
     <script type="module" src="/src/main.jsx"></script>

@@ -1,84 +1,100 @@
+import { Link } from 'react-router-dom'
 import SectionTitle from '../components/SectionTitle/index.jsx'
+import Reveal from '../components/Reveal/index.jsx'
+import TechShowcase from '../components/TechShowcase/index.jsx'
+import useDocumentMeta from '../hooks/useDocumentMeta.js'
 
-const statCards = [
-  { label: 'Current focus', value: 'Entry-level Front-End, Junior Dev, and QA Tester roles' },
-  { label: 'Learning path', value: 'React, Vite, JavaScript, HTML, CSS, and AI-assisted coding' },
-  { label: 'Work approach', value: 'Research, trial and error, and hands-on problem solving' },
-  { label: 'Opportunity type', value: 'Remote, hybrid, local, and other flexible opportunities' },
-]
-
-const sections = [
-  {
-    title: 'Personal intro',
-    body: 'I am Donavan McGee, a determined professional with a strong passion for technology, computers, and exploring ideas old and new.',
-  },
-  {
-    title: 'How it started',
-    body: 'I started building websites because I wanted to become a creator. I have been fascinated with web development since the days of customizing MySpace backgrounds before I realized I was coding.',
-  },
-  {
-    title: 'How I learn',
-    body: 'I am self-taught and learned through research, trial and error, hands-on building, and solving problems instead of waiting for someone to tell me what to do.',
-  },
-  {
-    title: 'Current learning stack',
-    body: 'I am currently learning and applying Vite, React, HTML, CSS, JavaScript, and coding with AI to build cleaner and more useful interfaces.',
-  },
-  {
-    title: 'Career direction',
-    body: 'I am actively seeking entry-level Front-End Developer, Junior Developer, QA Tester, and technology-adjacent opportunities.',
-  },
-  {
-    title: 'Supporting strengths',
-    body: 'My recruiting and HR operations background remains a strong support layer: communication, organization, detail management, and dependable follow-through.',
-  },
+const principles = [
+  ['Start with the person', 'Years of recruiting taught me to listen for what someone actually needs. I start every product from a real customer problem.'],
+  ['Small, approved steps', 'Work is broken into scoped phases with a decision gate between them, so nothing ships by accident and nothing is lost.'],
+  ['Test before trust', 'Unit tests, end-to-end tests and real phones all get a turn before I call something ready.'],
+  ['Say what is true', 'Status labels say staging pilot or pre-launch, not “live”, when that is what they are.'],
 ]
 
 function About() {
+  useDocumentMeta(
+    'About | Donavan McGee',
+    'Donavan McGee is a software product founder and Senior Recruiter. He builds Slotzy and Leftly with AI-assisted engineering and runs the roadmap, testing and releases himself.',
+  )
+
   return (
     <section className="page-hero page-hero-about">
       <div className="site-container about-layout">
         <header className="about-intro">
           <SectionTitle
             eyebrow="About"
-            title="Self-taught, determined, and technology-focused."
-            description="This page gives a clear employer-facing view of my story, learning approach, and current direction."
+            title="A recruiter who builds products."
+            description="I run product roadmaps, quality assurance and releases for my own software, and I lead high-volume recruiting for my day job."
           />
 
           <div className="about-lead card">
             <div className="about-profile" aria-label="Profile initials">
               <div className="about-profile-initials">DM</div>
             </div>
-
             <div className="about-lead-copy">
               <p className="card-label">Profile</p>
               <h3>Donavan McGee</h3>
               <p>
-                A self-driven builder with a passion for technology and practical web
-                projects, actively pursuing entry-level opportunities.
+                Founder of Slotzy and Leftly. Senior Recruiter. I&apos;m fascinated by technology and by turning real
+                business problems into products people can use on their phones.
               </p>
             </div>
           </div>
         </header>
 
-        <section className="about-stats" aria-label="Profile statistics">
-          {statCards.map((stat) => (
-            <article key={stat.label} className="card about-stat-card">
-              <p className="card-label">{stat.label}</p>
-              <strong>{stat.value}</strong>
-            </article>
-          ))}
+        <section className="about-article-grid" aria-label="My story">
+          <Reveal className="card about-article">
+            <p className="card-label">How it started</p>
+            <h3>From MySpace pages to product roadmaps.</h3>
+            <p>
+              I&apos;ve been drawn to the web since customizing MySpace backgrounds before I realized I was coding. I
+              wanted to be a creator, so I kept building, first small websites, then complete products.
+            </p>
+          </Reveal>
+          <Reveal className="card about-article" delay={80}>
+            <p className="card-label">How I work</p>
+            <h3>I direct the product; AI helps build it.</h3>
+            <p>
+              I use AI coding assistants for much of the engineering. My job is deciding what to build, writing the
+              scope, reviewing every change, testing on real devices and choosing when a release is ready. I
+              don&apos;t claim to hand-write every line of code.
+            </p>
+          </Reveal>
+          <Reveal className="card about-article" delay={120}>
+            <p className="card-label">Why recruiting matters</p>
+            <h3>People operations is product thinking.</h3>
+            <p>
+              Hiring at scale means understanding needs, running a process, reporting honestly and leading a team.
+              Those are the same muscles a founder uses to run a roadmap.
+            </p>
+          </Reveal>
+          <Reveal className="card about-article" delay={160}>
+            <p className="card-label">What&apos;s next</p>
+            <h3>Launch Leftly, mature Slotzy.</h3>
+            <p>
+              Leftly is preparing for Google Play and Slotzy is in a trusted pilot. Both have phased roadmaps with
+              decision gates. See the <Link to="/projects/leftly">Leftly</Link> and{' '}
+              <Link to="/projects/slotzy">Slotzy</Link> case studies.
+            </p>
+          </Reveal>
         </section>
 
-        <section className="about-article-grid" aria-label="About content">
-          {sections.map((section) => (
-            <article key={section.title} className="card about-article">
-              <p className="card-label">{section.title}</p>
-              <h3>{section.title}</h3>
-              <p>{section.body}</p>
-            </article>
+        <SectionTitle eyebrow="Principles" title="How I run projects." description="The habits behind both products." />
+        <div className="section-grid section-grid-two">
+          {principles.map(([title, text], i) => (
+            <Reveal key={title} className="card card-feature" delay={i * 60}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Reveal>
           ))}
-        </section>
+        </div>
+
+        <SectionTitle
+          eyebrow="Toolbox"
+          title="What I work with."
+          description="Technologies used across Slotzy, Leftly and this site. Pick an area to see the details."
+        />
+        <TechShowcase />
       </div>
     </section>
   )
