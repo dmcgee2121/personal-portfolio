@@ -7,7 +7,7 @@ const leftlyScreens = [
   { name: 'Plans', src: '/images/products/leftly-plans.webp', alt: 'Leftly Plans screen, using demo data', height: 1040 },
 ]
 const slotzyScreens = [
-  { name: 'Home', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy client home screen in demo mode', height: 1124 },
+  { name: 'Home', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy client home screen in demo mode', height: 1040 },
 ]
 
 export default function ProductSpotlight({ product, reverse = false }) {

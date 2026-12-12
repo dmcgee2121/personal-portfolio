@@ -21,7 +21,7 @@ export const products = [
     slug: 'leftly',
     name: 'Leftly',
     tagline: 'Paycheck-based budgeting that shows what is left before you spend.',
-    status: { label: 'Pre-launch', tone: 'mint', note: 'Web app live. Android 1.0 build prepared for Google Play.' },
+    status: { label: 'Pre-launch', tone: 'mint', note: 'Web app live. An Android 1.0 build is prepared; Google Play submission and closed testing have not started yet.' },
     summary:
       'A local-first budgeting app built around one paycheck at a time. No bank connection and no account required: your budget stays on your device, with JSON and CSV backup.',
     highlights: [

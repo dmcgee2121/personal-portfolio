@@ -7,6 +7,8 @@ import Lifecycle from '../components/Lifecycle/index.jsx'
 import Reveal from '../components/Reveal/index.jsx'
 import { products } from '../data/products.js'
 import { projects } from '../data/projects.js'
+import { career, education } from '../data/career.js'
+import ResumeCTA from '../components/ResumeCTA/index.jsx'
 
 const contactLinks = [
   {
@@ -77,6 +79,17 @@ function Home() {
               </Reveal>
             ))}
           </div>
+          <ol className="timeline" aria-label="Professional timeline">
+            {career.map((item, i) => (
+              <Reveal as="li" key={`${item.org}-${item.role}`} className="timeline-item" delay={i * 60}>
+                <p className="timeline-dates">{item.dates}</p>
+                <h3>{item.role}</h3>
+                <p className="timeline-org">{item.org}</p>
+                <p>{item.detail}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <p className="timeline-edu">{education}</p>
           <div className="section-grid section-grid-three">
             {[
               ['Understanding people', 'Recruiting means listening closely to what someone actually needs. I bring that to customer problems and product decisions.'],
@@ -106,6 +119,12 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <ResumeCTA
+        heading="Want the full résumé?"
+        description="Download my résumé for the complete work history, systems experience and education."
+        resumeHref="/Donavan_McGee_Resume.pdf"
+      />
 
       <ContactCTA email="dmcgee2121@gmail.com" links={contactLinks} />
     </>

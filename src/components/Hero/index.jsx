@@ -5,7 +5,7 @@ const heroScreens = [
   { name: 'Leftly', src: '/images/products/leftly-overview.webp', alt: 'Leftly app overview with demo data', height: 1040 },
 ]
 const heroScreensSlotzy = [
-  { name: 'Slotzy', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy booking app home with demo data', height: 1124 },
+  { name: 'Slotzy', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy booking app home with demo data', height: 1040 },
 ]
 
 export default function Hero() {

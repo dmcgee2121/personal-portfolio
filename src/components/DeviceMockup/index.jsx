@@ -46,7 +46,7 @@ export function BrowserMockup({ src, alt, url, tone = 'blue' }) {
         <span /> <span /> <span />
         <em>{url}</em>
       </div>
-      <img src={src} alt={alt} width="1100" height="752" loading="lazy" decoding="async" />
+      <img src={src} alt={alt} width="1100" height="646" loading="lazy" decoding="async" />
     </figure>
   )
 }

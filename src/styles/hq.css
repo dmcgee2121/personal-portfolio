@@ -92,18 +92,29 @@
 .phone-wrap { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
 .phone {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   max-width: 17rem;
-  padding: 0.55rem;
-  border-radius: 2.2rem;
+  /* Proportional rounding so every size keeps the screen flush with its frame. */
+  border-radius: 15% / 7.5%;
   background: #05080f;
   border: 1px solid color-mix(in srgb, var(--tone) 35%, #2a3550);
   box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55), 0 0 60px -15px var(--tone);
   transition: transform 0.4s ease;
 }
 .phone:hover { transform: translateY(-4px) rotate(-0.6deg); }
-.phone-notch { position: absolute; top: 0.95rem; left: 50%; width: 22%; height: 0.3rem; border-radius: 99px; background: #1b2336; transform: translateX(-50%); z-index: 2; }
-.phone-screen { width: 100%; height: auto; aspect-ratio: 520 / 1040; object-fit: cover; object-position: top; border-radius: 1.7rem; background: #0b1020; animation: screen-in 0.4s ease; }
+/* The camera pill lives in the top bezel so it never covers the app's own header. */
+.phone-notch { position: absolute; top: 2.3cqw; left: 50%; width: 22cqw; height: 1.8cqw; border-radius: 99px; background: #1b2336; transform: translateX(-50%); }
+.phone-screen {
+  display: block;
+  width: calc(100% - 6cqw);
+  height: auto;
+  aspect-ratio: 520 / 1040;
+  margin: 6.2cqw 3cqw 3cqw;
+  border-radius: 10.5cqw / 5.25cqw;
+  background: #0b1020;
+  animation: screen-in 0.4s ease;
+}
 @keyframes screen-in { from { opacity: 0; } }
 .phone-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
 .phone-tab {
@@ -181,3 +192,13 @@
 /* Hero copy sits directly on the page, not in the legacy card. */
 .hq-hero .hero-copy { padding: 0; border: 0; background: none; box-shadow: none; }
 .hq-hero .hero-copy h1 { max-width: none; letter-spacing: -0.03em; }
+
+/* ---------- Career timeline ---------- */
+.timeline { list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 1.4rem; border-left: 2px solid var(--color-border-strong); display: grid; gap: 1.25rem; }
+.timeline-item { position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: calc(-1.4rem - 7px); top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--mint)); box-shadow: 0 0 0 4px var(--color-bg); }
+.timeline-item h3 { margin: 0.15rem 0 0; color: var(--color-text); font-size: var(--font-size-lg); letter-spacing: -0.01em; }
+.timeline-item p { margin: 0.25rem 0 0; font-size: var(--font-size-sm); }
+.timeline-dates { font-weight: 700; color: var(--color-accent); letter-spacing: 0.02em; }
+.timeline-org { color: var(--color-text); font-weight: 600; }
+.timeline-edu { margin: 1.5rem 0 2.5rem; font-size: var(--font-size-sm); opacity: 0.85; }
