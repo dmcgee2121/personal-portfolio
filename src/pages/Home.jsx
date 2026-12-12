@@ -1,28 +1,12 @@
-import { Link } from 'react-router-dom'
 import Hero from '../components/Hero/index.jsx'
 import SectionTitle from '../components/SectionTitle/index.jsx'
-import SkillCard from '../components/SkillCard/index.jsx'
 import ProjectCard from '../components/ProjectCard/index.jsx'
-import ResumeCTA from '../components/ResumeCTA/index.jsx'
 import ContactCTA from '../components/ContactCTA/index.jsx'
-import { skills } from '../data/skills.js'
+import ProductSpotlight from '../components/ProductSpotlight/index.jsx'
+import Lifecycle from '../components/Lifecycle/index.jsx'
+import Reveal from '../components/Reveal/index.jsx'
+import { products } from '../data/products.js'
 import { projects } from '../data/projects.js'
-import { experience } from '../data/experience.js'
-
-const heroHighlights = [
-  {
-    title: 'Self-driven builder',
-    description: 'I learn by researching, building, testing, and improving through trial and error.',
-  },
-  {
-    title: 'Technology-focused',
-    description: 'I am actively growing in React, Vite, JavaScript, and practical web workflows.',
-  },
-  {
-    title: 'Employer-ready direction',
-    description: 'Actively seeking entry-level Front-End Developer, Junior Developer, and QA Tester roles.',
-  },
-]
 
 const contactLinks = [
   {
@@ -32,120 +16,98 @@ const contactLinks = [
   },
 ]
 
-function Home() {
-  const featuredProjects = projects.filter((project) => project.featured)
-  const secondaryProjects = projects.filter((project) => !project.featured)
+// Earlier work stays visible, but as supporting history rather than the headline.
+const previousWork = projects.filter((p) => ['shopora', 'quickbite'].includes(p.slug))
 
+function Home() {
   return (
     <>
-      <Hero
-        name="Donavan McGee"
-        title="Front-End Project Builder | React Project Builder | Recruiter"
-        pitch="I am a self-taught builder actively seeking entry-level Front-End Developer, Junior Developer, QA Tester, and technology-adjacent opportunities. I learn through research, hands-on building, trial and error, and practical problem solving."
-        primaryCta={{ label: 'View My Work', href: '/projects' }}
-        secondaryCta={{ label: 'View Experience', href: '/experience' }}
-        tertiaryCta={{ label: 'Contact Me', href: '/contact' }}
-        highlights={heroHighlights}
-      />
+      <Hero />
 
-      <section className="content-section">
+      <section className="content-section" id="products">
         <div className="site-container">
           <SectionTitle
-            eyebrow="About"
-            title="Professional, self-driven, and always learning."
-            description="I am a determined professional with a passion for technology, computers, and web development. My HR and recruiting background supports how I communicate, stay organized, and collaborate."
+            eyebrow="Flagship products"
+            title="What I'm building right now."
+            description="Two products I conceived, designed and direct end to end. Status labels reflect where each one honestly stands today."
           />
-
-          <div className="section-grid section-grid-two">
-            <article className="card card-feature card-spotlight">
-              <h3>Self-driven professional, always seeking knowledge and information.</h3>
-              <p>
-                I started building websites because I wanted to become a creator. I am
-                fascinated by both old and new ideas in web development, and I keep
-                improving through focused practice and hands-on project work.
-              </p>
-            </article>
-
-            <article className="card card-feature card-action">
-              <p className="card-label">Next step</p>
-              <h3>See the fuller background and work style.</h3>
-              <p>
-                The About page shares my journey, current technical learning path, and
-                the type of entry-level opportunities I am pursuing now.
-              </p>
-              <Link className="button button-secondary" to="/about">
-                View About
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="content-section">
-        <div className="site-container">
-          <SectionTitle
-            eyebrow="Skills"
-            title="Technical growth and professional strengths."
-            description="I am actively building technical depth while applying communication, organization, and problem-solving strengths from recruiting and HR operations."
-          />
-
-          <div className="section-grid section-grid-three section-grid-skills">
-            {skills.map((skill) => (
-              <SkillCard key={skill.title} {...skill} />
+          <div className="spotlight-stack">
+            {products.map((product, i) => (
+              <ProductSpotlight key={product.slug} product={product} reverse={i % 2 === 1} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section" id="how-i-build">
         <div className="site-container">
           <SectionTitle
-            eyebrow="Featured Projects"
-            title="Featured work ready for employer review."
-            description="Slotzy and ShopOra are my main focus projects, with QuickBite currently in a coming-soon phase."
+            eyebrow="How I build"
+            title="A product lifecycle I run myself."
+            description="I'm the product owner and release manager. AI assistants speed up the engineering, and I stay accountable for scope, quality and every release decision."
           />
+          <Lifecycle />
+          <Reveal className="card honesty-note">
+            <p className="card-label">A plain-language note</p>
+            <p>
+              I&apos;m not a traditional software engineer, and I don&apos;t claim to hand-write every line of code. I
+              work with AI coding tools, and my value is in knowing what to build, directing the work, testing it on
+              real devices and deciding when it&apos;s ready.
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
+      <section className="content-section" id="background">
+        <div className="site-container">
+          <SectionTitle
+            eyebrow="Background"
+            title="Recruiting and HR leadership, now applied to product."
+            description="I'm currently a Senior Recruiter leading high-volume hiring, with earlier years in HR coordination, training and operations supervision. That experience shapes how I run software projects."
+          />
+          <div className="stat-grid">
+            {[
+              ['1,800+', 'employees supported across three facilities through recruiting and workforce planning'],
+              ['100+ → ~25', 'open vacancies reduced while improving interview and headcount reporting'],
+              ['200+', 'employees trained, and 100+ new hires onboarded monthly, as a training supervisor'],
+            ].map(([figure, text], i) => (
+              <Reveal key={figure} className="card stat-card" delay={i * 80}>
+                <p className="stat-figure">{figure}</p>
+                <p>{text}</p>
+              </Reveal>
+            ))}
+          </div>
           <div className="section-grid section-grid-three">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} {...project} />
-            ))}
-          </div>
-
-          <div className="section-grid section-grid-two content-subsection">
-            {secondaryProjects.map((project) => (
-              <ProjectCard key={project.slug} {...project} />
+            {[
+              ['Understanding people', 'Recruiting means listening closely to what someone actually needs. I bring that to customer problems and product decisions.'],
+              ['Running operations', 'Workday, reporting and process improvement taught me follow-through. That discipline keeps a roadmap on track.'],
+              ['Leading and communicating', 'Supervising a team and partnering with plant leadership translates directly to managing a product and its releases.'],
+            ].map(([title, text], i) => (
+              <Reveal key={title} className="card card-feature" delay={i * 80}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section" id="previous-work">
         <div className="site-container">
           <SectionTitle
-            eyebrow="Experience"
-            title="A short timeline of relevant experience."
-            description="A quick scan of recruiting, HR operations, staffing coordination, reporting, and current front-end learning work."
+            eyebrow="Previous work"
+            title="Earlier projects."
+            description="Where I started building. These sit behind my current flagship products."
           />
-
-          <div className="experience-preview">
-            {experience.map((item) => (
-              <article key={`${item.company}-${item.jobTitle}`} className="card experience-card">
-                <p className="card-label">{item.dateRange}</p>
-                <h3>{item.jobTitle}</h3>
-                <p className="experience-company">{item.company}</p>
-                <p>{item.summary}</p>
-              </article>
+          <div className="section-grid section-grid-two">
+            {previousWork.map((project) => (
+              <ProjectCard key={project.slug} {...project} featured={false} />
             ))}
           </div>
         </div>
       </section>
-
-      <ResumeCTA
-        description="Download my resume or reach out directly if you would like a faster overview of my background and project work."
-      />
 
       <ContactCTA email="dmcgee2121@gmail.com" links={contactLinks} />
-      {/* Keep the public contact surfaces simple until the final outreach links are ready. */}
     </>
   )
 }
