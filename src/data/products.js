@@ -15,7 +15,8 @@ export const products = [
       'Per-shop branding and service photos; Android app shell',
     ],
     stack: ['JavaScript', 'Node.js', 'Express', 'Supabase Postgres', 'Netlify', 'Capacitor', 'Playwright'],
-    facts: ['400+ commits', 'Smoke, mobile and staging test suites', 'Active through Dec 2026'],
+    facts: ['440+ commits since Feb 2026', 'Smoke, mobile and staging test suites', 'Active through Dec 2026'],
+    link: { label: 'Read the Slotzy case study', to: '/projects/slotzy' },
   },
   {
     slug: 'leftly',
@@ -31,7 +32,8 @@ export const products = [
       'Android and iOS shells via Capacitor; Plus tier planned',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind', 'PWA', 'Capacitor', 'Vitest', 'Playwright'],
-    facts: ['400+ commits since June 2026', '43 unit-test files', 'Active through Dec 2026'],
+    facts: ['410+ commits since June 2026', '41 unit-test files', 'Active through Dec 2026'],
+    link: { label: 'Read the Leftly case study', to: '/projects/leftly' },
     live: { label: 'Open the live web app', href: 'https://leftly.netlify.app' },
   },
 ]

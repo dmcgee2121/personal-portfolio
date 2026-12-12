@@ -1,29 +1,27 @@
 export const projects = [
   {
-    slug: 'slotzy',
-    title: 'Slotzy — Barber Booking Prototype',
+    slug: 'leftly',
+    title: 'Leftly — Paycheck Budgeting App',
     description:
-      'A Booksy/Square-style appointment booking prototype for barbershops, pairing public client booking with owner and barber operational tools.',
-    tags: ['Vanilla JavaScript', 'Node.js', 'Scheduling UX'],
-    status: 'Prototype / Pilot-ready build in progress',
+      'A local-first budgeting app that plans one paycheck at a time: money in, money out and what is left over. Live on the web, with an Android build being prepared for Google Play.',
+    tags: ['React', 'TypeScript', 'Android'],
+    status: 'Pre-launch · web app live',
+    type: 'Finance',
+    featured: true,
+    image: { label: 'Paycheck budgeting', accent: 'Flagship Product' },
+    actions: [{ label: 'View Case Study', type: 'internal', url: '/projects/leftly' }],
+  },
+  {
+    slug: 'slotzy',
+    title: 'Slotzy — Booking & Business Platform',
+    description:
+      'Online booking for barbershops and appointment-based businesses: no-account client booking, private manage links, and a mobile-first owner dashboard.',
+    tags: ['JavaScript', 'Node.js', 'Supabase'],
+    status: 'Staging pilot',
     type: 'Booking',
     featured: true,
-    image: {
-      label: 'Public booking and shop operations',
-      accent: 'Anchor Project',
-    },
-    actions: [
-      {
-        label: 'View Case Study',
-        type: 'internal',
-        url: '/projects/slotzy',
-      },
-      {
-        label: 'Request Demo Access',
-        type: 'contact',
-        url: '/contact?project=Slotzy',
-      },
-    ],
+    image: { label: 'Booking and business management', accent: 'Flagship Product' },
+    actions: [{ label: 'View Case Study', type: 'internal', url: '/projects/slotzy' }],
   },
   {
     slug: 'shopora',
