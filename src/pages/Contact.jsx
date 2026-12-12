@@ -2,34 +2,49 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import SectionTitle from '../components/SectionTitle/index.jsx'
 import ResumeCTA from '../components/ResumeCTA/index.jsx'
+import useDocumentMeta from '../hooks/useDocumentMeta.js'
+
+const EMAIL = 'dmcgee2121@gmail.com'
 
 const contactDetails = [
-  { label: 'Email', value: 'dmcgee2121@gmail.com', href: 'mailto:dmcgee2121@gmail.com' },
+  { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
   {
     label: 'LinkedIn',
-    value: 'www.linkedin.com/in/donavan-mcgee-11457075',
+    value: 'linkedin.com/in/donavan-mcgee-11457075',
     href: 'https://www.linkedin.com/in/donavan-mcgee-11457075',
   },
-  { label: 'Availability', value: 'Remote, hybrid, local, and other opportunities' },
-  {
-    label: 'Role focus',
-    value: 'Entry-level Front-End Developer, Junior Developer, QA Tester, and tech-adjacent roles',
-  },
+  { label: 'Best for', value: 'Questions about Slotzy or Leftly, collaborations, and conversations about recruiting, HR operations and product work' },
 ]
 
-function Contact() {
-  const [formMessage, setFormMessage] = useState('')
-  const [searchParams] = useSearchParams()
-  const projectName = useMemo(() => searchParams.get('project'), [searchParams])
+function encode(formData) {
+  return new URLSearchParams(formData).toString()
+}
 
-  function handleSubmit(event) {
+function Contact() {
+  useDocumentMeta(
+    'Contact | Donavan McGee',
+    'Get in touch with Donavan McGee about Slotzy, Leftly, collaborations or opportunities.',
+  )
+  const [status, setStatus] = useState('idle')
+  const [searchParams] = useSearchParams()
+  const projectName = useMemo(() => searchParams.get('project') || '', [searchParams])
+
+  async function handleSubmit(event) {
     event.preventDefault()
-    // This front-end form can later be wired to Netlify Forms, Formspree, EmailJS,
-    // Supabase, or a backend email function once the contact workflow is ready.
-    event.currentTarget.reset()
-    setFormMessage(
-      'Thanks for reaching out - your message has been captured in the portfolio flow. I will follow up using the contact details provided.'
-    )
+    const form = event.currentTarget
+    setStatus('sending')
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode(new FormData(form)),
+      })
+      if (!response.ok) throw new Error(`Form post failed: ${response.status}`)
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -38,23 +53,9 @@ function Contact() {
         <header className="contact-intro">
           <SectionTitle
             eyebrow="Contact"
-            title="Start a conversation."
-            description="Use this page to reach out about entry-level Front-End Developer, Junior Developer, QA Tester, and other technology-adjacent opportunities."
+            title="Let’s talk."
+            description="Whether it’s about Slotzy, Leftly, a collaboration or an opportunity, I’d like to hear from you."
           />
-
-          <article className="card contact-callout">
-            <p className="card-label">Open to opportunities</p>
-            <h3>Employment, collaborations, and project conversations welcome.</h3>
-            <p>
-              If you are hiring for an entry-level technology role, I would value the
-              chance to connect and discuss how I can contribute.
-            </p>
-            {projectName ? (
-              <p className="contact-project-reference">
-                Project reference: <strong>{projectName}</strong>
-              </p>
-            ) : null}
-          </article>
         </header>
 
         <section className="contact-details" aria-label="Contact details">
@@ -76,11 +77,8 @@ function Contact() {
           <article className="card contact-form-card">
             <div className="contact-form-copy">
               <p className="card-label">Message form</p>
-              <h3>Send a quick note.</h3>
-              <p>
-                Share role details, project context, or hiring timelines and I will
-                follow up as soon as possible.
-              </p>
+              <h3>Send a note.</h3>
+              <p>I read every message and reply from my own email, usually within a few days.</p>
               {projectName ? (
                 <p className="contact-project-reference">
                   Your note will reference <strong>{projectName}</strong>.
@@ -88,41 +86,58 @@ function Contact() {
               ) : null}
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form
+              className="contact-form"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              onSubmit={handleSubmit}
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="project" value={projectName} />
+              <p className="visually-hidden" aria-hidden="true">
+                <label>
+                  Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
+
               <label className="contact-field">
                 <span>Name</span>
-                <input type="text" name="name" placeholder="Your name" />
+                <input type="text" name="name" placeholder="Your name" autoComplete="name" required maxLength={120} />
               </label>
 
               <label className="contact-field">
                 <span>Email</span>
-                <input type="email" name="email" placeholder="you@example.com" />
+                <input type="email" name="email" placeholder="you@example.com" autoComplete="email" required maxLength={200} />
               </label>
 
               <label className="contact-field contact-field-message">
                 <span>Message</span>
-                <textarea
-                  name="message"
-                  rows="6"
-                  placeholder="Tell me a little about the role or project."
-                />
+                <textarea name="message" rows="6" placeholder="What would you like to talk about?" required maxLength={4000} />
               </label>
 
-              <button type="submit" className="button button-primary contact-submit">
-                Send Message
+              <button type="submit" className="button button-primary contact-submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
 
-              {formMessage ? (
-                <p className="contact-message contact-message-success" role="status" aria-live="polite">
-                  {formMessage}
-                </p>
-              ) : null}
+              <div role="status" aria-live="polite">
+                {status === 'sent' ? (
+                  <p className="contact-message contact-message-success">Thanks. Your message was sent and I’ll reply by email.</p>
+                ) : null}
+                {status === 'error' ? (
+                  <p className="contact-message contact-message-error">
+                    Sorry, that didn’t send. Please email me directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                  </p>
+                ) : null}
+              </div>
             </form>
           </article>
         </section>
 
         <ResumeCTA
-          description="If you want a quick overview before reaching out, use the resume download or continue through this contact page."
+          description="Prefer to read first? Download my résumé for the full work history."
+          resumeHref="/Donavan_McGee_Resume.pdf"
         />
       </div>
     </section>

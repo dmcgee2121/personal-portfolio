@@ -6,9 +6,7 @@ export default function ContactCTA({ email, links }) {
           <p className="eyebrow">Contact</p>
           <h2>Let&apos;s start a conversation.</h2>
           <p className="section-description">
-            If you&apos;re hiring, reach out to discuss entry-level Front-End
-            Developer, Junior Developer, QA Tester, and technology-adjacent
-            opportunities.
+            Questions about Slotzy or Leftly, a collaboration, or an opportunity? I&apos;d like to hear from you.
           </p>
         </div>
 
