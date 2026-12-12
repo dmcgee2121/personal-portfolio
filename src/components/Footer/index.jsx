@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-container footer-inner">
         <p>Donavan McGee</p>
-        <p>Built with React and Vite to showcase projects, growth, and employer-facing work.</p>
+        <p>Software product founder. Builder of Slotzy and Leftly.</p>
       </div>
     </footer>
   )

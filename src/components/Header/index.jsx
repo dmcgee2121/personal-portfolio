@@ -21,7 +21,7 @@ export default function Header() {
       return savedTheme
     }
 
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    return 'dark'
   })
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Header() {
           <span className="brand-mark">DM</span>
           <span className="brand-text">
             <strong>Donavan McGee</strong>
-            <span>Front-End Project Builder | React Project Builder | Recruiter</span>
+            <span>Software product founder</span>
           </span>
         </Link>
 

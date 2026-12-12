@@ -1,57 +1,57 @@
 import { Link } from 'react-router-dom'
+import { PhoneMockup } from '../DeviceMockup/index.jsx'
 
-export default function Hero({
-  name,
-  title,
-  pitch,
-  primaryCta,
-  secondaryCta,
-  tertiaryCta,
-  highlights,
-}) {
+const heroScreens = [
+  { name: 'Leftly', src: '/images/products/leftly-overview.webp', alt: 'Leftly app overview with demo data', height: 1040 },
+]
+const heroScreensSlotzy = [
+  { name: 'Slotzy', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy booking app home with demo data', height: 1040 },
+]
+
+export default function Hero() {
   return (
-    <section className="hero-section" id="home">
-      <div className="site-container hero-grid hero-grid-home">
+    <section className="hero-section hq-hero" id="home">
+      <div className="site-container hq-hero-grid">
         <div className="hero-copy">
-          <p className="hero-name">{name}</p>
-          <h1>{title}</h1>
-          <p className="hero-text">{pitch}</p>
-
+          <p className="hq-kicker">Software product founder</p>
+          <h1>
+            I build software products
+            <span className="gradient-text"> from idea to release.</span>
+          </h1>
+          <p className="hero-text">
+            I&apos;m Donavan McGee, the founder behind <strong>Slotzy</strong> and <strong>Leftly</strong>. I own the
+            roadmap, direct AI-assisted engineering, and run quality assurance and releases, backed by a career in
+            recruiting and HR operations.
+          </p>
           <div className="hero-actions">
-            <Link className="button button-primary" to={primaryCta.href}>
-              {primaryCta.label}
+            <a className="button button-primary" href="#products">
+              See the products
+            </a>
+            <Link className="button button-secondary" to="/contact">
+              Get in touch
             </Link>
-            <Link className="button button-secondary" to={secondaryCta.href}>
-              {secondaryCta.label}
-            </Link>
-            {tertiaryCta ? (
-              <Link className="button button-tertiary" to={tertiaryCta.href}>
-                {tertiaryCta.label}
-              </Link>
-            ) : null}
           </div>
+          <ul className="hq-proof" aria-label="At a glance">
+            <li>
+              <strong>2</strong> products in active development
+            </li>
+            <li>
+              <strong>Web apps</strong> with Android builds
+            </li>
+            <li>
+              <strong>HR &amp; recruiting</strong> background
+            </li>
+          </ul>
         </div>
 
-        <aside className="hero-panel hero-panel-home" aria-label="Portfolio snapshot">
-          <p className="panel-kicker">Positioning</p>
-          <h2>Self-driven builder with practical project momentum.</h2>
-          <p>
-            I combine professional communication and coordination strengths with
-            focused front-end learning through hands-on React and Vite projects.
-          </p>
-
-          <div className="panel-list">
-            {highlights.slice(0, 3).map((item) => (
-              <div key={item.title} className="panel-list-item">
-                <span className="panel-dot" aria-hidden="true" />
-                <div>
-                  <strong>{item.title}</strong>
-                  <p>{item.description}</p>
-                </div>
-              </div>
-            ))}
+        <div className="hq-hero-visual" aria-label="Product previews">
+          <div className="hq-float hq-float-a">
+            <PhoneMockup tone="mint" screens={heroScreens} label="Leftly" />
           </div>
-        </aside>
+          <div className="hq-float hq-float-b">
+            <PhoneMockup tone="blue" screens={heroScreensSlotzy} label="Slotzy" />
+          </div>
+        </div>
       </div>
     </section>
   )
