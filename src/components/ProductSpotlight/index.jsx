@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Reveal from '../Reveal/index.jsx'
 import { PhoneMockup, BrowserMockup } from '../DeviceMockup/index.jsx'
 
@@ -45,12 +46,14 @@ export default function ProductSpotlight({ product, reverse = false }) {
         <p className="spotlight-facts">{product.facts.join(' · ')}</p>
 
         <div className="hero-actions">
+          <Link className="button button-primary" to={product.link.to}>
+            {product.link.label}
+          </Link>
           {product.live ? (
-            <a className="button button-primary" href={product.live.href} target="_blank" rel="noopener noreferrer">
+            <a className="button button-secondary" href={product.live.href} target="_blank" rel="noopener noreferrer">
               {product.live.label}
             </a>
           ) : null}
-          <span className="soon-note">Full case study coming soon</span>
         </div>
       </Reveal>
 
