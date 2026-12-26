@@ -8,7 +8,7 @@ const principles = [
   ['Start with the person', 'Years of recruiting taught me to listen for what someone actually needs. I start every product from a real customer problem.'],
   ['Small, approved steps', 'Work is broken into scoped phases with a decision gate between them, so nothing ships by accident and nothing is lost.'],
   ['Test before trust', 'Unit tests, end-to-end tests and real phones all get a turn before I call something ready.'],
-  ['Say what is true', 'Status labels say staging pilot or pre-launch, not “live”, when that is what they are.'],
+  ['Say what is true', 'Status labels say invite-only pilot or pre-launch, not “live”, when that is what they are.'],
 ]
 
 function About() {
@@ -72,7 +72,7 @@ function About() {
             <p className="card-label">What&apos;s next</p>
             <h3>Launch Leftly, mature Slotzy.</h3>
             <p>
-              Leftly is preparing for Google Play and Slotzy is in a trusted pilot. Both have phased roadmaps with
+              Leftly is preparing for Google Play and Slotzy is in an invite-only pilot. Both have phased roadmaps with
               decision gates. See the <Link to="/projects/leftly">Leftly</Link> and{' '}
               <Link to="/projects/slotzy">Slotzy</Link> case studies.
             </p>

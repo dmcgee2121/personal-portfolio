@@ -19,3 +19,4 @@ npm run build    # production build to dist/
 
 - Product facts live in `src/data/products.js` and must match what the product repositories document.
 - Screenshots in `public/images/products/` come from each app's demo mode (sample data only). Never add real customer or financial data.
+- Contact details shared by the business card and contact page live in `src/data/site.js`. If the site address changes, also update `index.html`, `public/donavan-mcgee.vcf` and the two `public/portfolio-qr.*` files.

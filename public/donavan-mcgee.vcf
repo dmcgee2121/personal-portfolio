@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:McGee;Donavan;;;
+FN:Donavan McGee
+TITLE:Software Product Founder
+EMAIL;TYPE=INTERNET:dmcgee2121@gmail.com
+URL:https://donavan-portfolionetlifyapp.netlify.app/
+item1.URL:https://www.linkedin.com/in/donavan-mcgee-11457075
+item1.X-ABLabel:LinkedIn
+NOTE:Builder of Slotzy (appointment booking) and Leftly (paycheck budgeting).
+END:VCARD

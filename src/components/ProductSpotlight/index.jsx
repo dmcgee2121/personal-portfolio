@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../Reveal/index.jsx'
-import { PhoneMockup, BrowserMockup } from '../DeviceMockup/index.jsx'
+import { PhoneMockup } from '../DeviceMockup/index.jsx'
 
 const leftlyScreens = [
   { name: 'Overview', src: '/images/products/leftly-overview.webp', alt: 'Leftly overview screen showing money left over for the pay period, using demo data', height: 1040 },
@@ -8,7 +8,9 @@ const leftlyScreens = [
   { name: 'Plans', src: '/images/products/leftly-plans.webp', alt: 'Leftly Plans screen, using demo data', height: 1040 },
 ]
 const slotzyScreens = [
-  { name: 'Home', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy client home screen in demo mode', height: 1040 },
+  { name: 'Find a pro', src: '/images/products/slotzy-home.webp', alt: 'Slotzy home screen with search and kinds of business, using sample data', height: 1040 },
+  { name: 'Pick a time', src: '/images/products/slotzy-times.webp', alt: 'Slotzy booking step with open times for the day, using sample data', height: 1040 },
+  { name: 'Shop’s day', src: '/images/products/slotzy-today.webp', alt: 'Slotzy Today screen for the shop owner with the next appointment, using sample data', height: 1040 },
 ]
 
 export default function ProductSpotlight({ product, reverse = false }) {
@@ -58,20 +60,8 @@ export default function ProductSpotlight({ product, reverse = false }) {
       </Reveal>
 
       <Reveal className="spotlight-visual" delay={120}>
-        {isSlotzy ? (
-          <div className="visual-stack">
-            <BrowserMockup
-              tone={tone}
-              src="/images/products/slotzy-desktop.webp"
-              alt="Slotzy owner dashboard in demo mode"
-              url="Owner dashboard (demo data)"
-            />
-            <PhoneMockup tone={tone} screens={slotzyScreens} label="Slotzy" />
-          </div>
-        ) : (
-          <PhoneMockup tone={tone} screens={leftlyScreens} label="Leftly" />
-        )}
-        <p className="visual-caption">Screens captured from each app&apos;s demo mode with sample data.</p>
+        <PhoneMockup tone={tone} screens={isSlotzy ? slotzyScreens : leftlyScreens} label={product.name} />
+        <p className="visual-caption">Real screens from the app, with sample data.</p>
       </Reveal>
     </article>
   )

@@ -1,4 +1,8 @@
-export default function ContactCTA({ email, links }) {
+import { Link } from 'react-router-dom'
+import ContactCard from '../ContactCard/index.jsx'
+import { site } from '../../data/site.js'
+
+export default function ContactCTA() {
   return (
     <section className="content-section" id="contact">
       <div className="site-container">
@@ -10,26 +14,21 @@ export default function ContactCTA({ email, links }) {
           </p>
         </div>
 
-        <div className="section-grid contact-grid">
-          <article className="card contact-card">
-            <p className="card-label">Reach out</p>
-            <h3>Interested in working together?</h3>
-            <p>
-              Send a quick note with your role details or project goals and I will
-              follow up promptly.
-            </p>
-            <a className="button button-primary" href={`mailto:${email}`}>
-              {email}
+        <div className="connect-grid">
+          <ContactCard />
+          <div className="connect-links">
+            <Link className="card contact-link" to="/contact">
+              <span className="contact-link-label">Message</span>
+              <span className="contact-link-value">Send a note from this site</span>
+            </Link>
+            <a className="card contact-link" href={`mailto:${site.email}`}>
+              <span className="contact-link-label">Email</span>
+              <span className="contact-link-value">{site.email}</span>
             </a>
-          </article>
-
-          <div className="contact-links">
-            {links.map((link) => (
-              <a key={link.label} className="card contact-link" href={link.href}>
-                <span className="contact-link-label">{link.label}</span>
-                <span className="contact-link-value">{link.value}</span>
-              </a>
-            ))}
+            <a className="card contact-link" href={site.linkedin.href}>
+              <span className="contact-link-label">LinkedIn</span>
+              <span className="contact-link-value">{site.linkedin.label}</span>
+            </a>
           </div>
         </div>
       </div>

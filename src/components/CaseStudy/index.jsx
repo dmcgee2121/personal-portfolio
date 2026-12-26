@@ -3,11 +3,22 @@ import Reveal from '../Reveal/index.jsx'
 import Gallery from '../Gallery/index.jsx'
 import { PhoneMockup, BrowserMockup } from '../DeviceMockup/index.jsx'
 import ContactCTA from '../ContactCTA/index.jsx'
+import SectionNav from '../SectionNav/index.jsx'
+import TryIt from '../TryIt/index.jsx'
 import useDocumentMeta from '../../hooks/useDocumentMeta.js'
 import { caseStudies } from '../../data/caseStudies.js'
 
-const contactLinks = [
-  { label: 'LinkedIn', value: 'www.linkedin.com/in/donavan-mcgee-11457075', href: 'https://www.linkedin.com/in/donavan-mcgee-11457075' },
+const sections = [
+  ['overview', 'Overview'],
+  ['whats-new', 'What’s new'],
+  ['features', 'Features'],
+  ['try', 'Try it'],
+  ['walkthrough', 'Video'],
+  ['gallery', 'Screens'],
+  ['stack', 'Tech'],
+  ['milestones', 'Milestones'],
+  ['roadmap', 'Roadmap'],
+  ['challenges', 'Challenges'],
 ]
 
 function Section({ id, eyebrow, title, children }) {
@@ -34,8 +45,8 @@ export default function CaseStudy({ slug }) {
 
   const hero = cs.slug === 'slotzy' ? (
     <div className="visual-stack cs-hero-visual">
-      <BrowserMockup tone={cs.tone} src="/images/products/slotzy-desktop.webp" alt="Slotzy owner dashboard in demo mode" url="Owner dashboard (demo data)" />
-      <PhoneMockup tone={cs.tone} screens={[{ name: 'Home', src: '/images/products/slotzy-phone.webp', alt: 'Slotzy client home screen in demo mode', height: 1040 }]} label="Slotzy" />
+      <BrowserMockup tone={cs.tone} src="/images/products/slotzy-today-desktop.webp" alt="Slotzy Today screen for a shop owner on a computer, using sample data" url="Shop owner’s day (sample data)" />
+      <PhoneMockup tone={cs.tone} screens={[{ name: 'Home', src: '/images/products/slotzy-home.webp', alt: 'Slotzy home screen for clients, using sample data', height: 1040 }]} label="Slotzy" />
     </div>
   ) : (
     <div className="visual-stack cs-hero-visual">
@@ -81,6 +92,8 @@ export default function CaseStudy({ slug }) {
         </div>
       </header>
 
+      <SectionNav sections={sections} label={`${cs.name} case study sections`} />
+
       <Section id="overview" eyebrow="Overview" title="What it is, and why.">
         <div className="cs-prose-grid">
           <Reveal className="card card-feature"><h3>Product overview</h3><p>{cs.overview}</p></Reveal>
@@ -99,6 +112,18 @@ export default function CaseStudy({ slug }) {
         </Section>
       ) : null}
 
+      <Section id="whats-new" eyebrow="What’s new" title={cs.recent.title}>
+        <div className="cs-new">
+          {cs.recent.items.map((item, i) => (
+            <Reveal key={item.title} className="card" delay={(i % 2) * 80}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </Reveal>
+          ))}
+        </div>
+        {cs.recent.note ? <p className="cs-note">{cs.recent.note}</p> : null}
+      </Section>
+
       <Section id="features" eyebrow="What’s built" title="Implemented functionality.">
         <div className="cs-feature-grid">
           {cs.featureGroups.map((g, i) => (
@@ -108,6 +133,10 @@ export default function CaseStudy({ slug }) {
             </Reveal>
           ))}
         </div>
+      </Section>
+
+      <Section id="try" eyebrow="Try it" title="A mini version you can use.">
+        <TryIt only={cs.slug} />
       </Section>
 
       {cs.video ? (
@@ -185,7 +214,7 @@ export default function CaseStudy({ slug }) {
         </div>
       </section>
 
-      <ContactCTA email="dmcgee2121@gmail.com" links={contactLinks} />
+      <ContactCTA />
     </article>
   )
 }

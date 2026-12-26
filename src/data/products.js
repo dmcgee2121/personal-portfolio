@@ -1,21 +1,21 @@
-// Verified against the Slotzy and Leftly repositories (December 2026).
+// Verified against the Slotzy and Leftly repositories (December 26, 2026).
 // Keep claims here limited to what those repositories document.
 export const products = [
   {
     slug: 'slotzy',
     name: 'Slotzy',
-    tagline: 'Online booking for barbershops and appointment-based businesses.',
-    status: { label: 'Staging pilot', tone: 'blue', note: 'Invite-only testing with synthetic data. Not publicly launched.' },
+    tagline: 'Find a pro, pick a time, you’re booked.',
+    status: { label: 'Invite-only pilot', tone: 'blue', note: 'New shops join with a code. Online deposits are built but not switched on for real payments.' },
     summary:
-      'Clients book from a shareable link with no account. Owners and staff run the day from a mobile-friendly dashboard with a calendar, services, team and shop settings.',
+      'Booking for barbers, hair, braids, nails and other appointment businesses. Clients book without an account, and the shop runs its whole day from a phone.',
     highlights: [
-      'No-account client booking, plus a link to cancel or reschedule',
-      'Booking window and buffer rules with slot-conflict protection',
-      'Owner dashboard, calendar, services, team and shop settings',
-      'Per-shop branding and service photos; Android app shell',
+      'Step-by-step booking with live open times and a waitlist',
+      'Private link to move or cancel, no password needed',
+      'Today screen, clients, team, hours and earnings for the shop',
+      'Reminder emails and phone alerts',
     ],
-    stack: ['JavaScript', 'Node.js', 'Express', 'Supabase Postgres', 'Netlify', 'Capacitor', 'Playwright'],
-    facts: ['440+ commits since Feb 2026', 'Smoke, mobile and staging test suites', 'Active through Dec 2026'],
+    stack: ['JavaScript', 'Node.js', 'Express', 'Supabase Postgres', 'Stripe (test mode)', 'Capacitor', 'Playwright'],
+    facts: ['620+ commits since Feb 2026', '300+ automated tests'],
     link: { label: 'Read the Slotzy case study', to: '/projects/slotzy' },
   },
   {
@@ -32,7 +32,7 @@ export const products = [
       'Android and iOS shells via Capacitor; Plus tier planned',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind', 'PWA', 'Capacitor', 'Vitest', 'Playwright'],
-    facts: ['410+ commits since June 2026', '41 unit-test files', 'Active through Dec 2026'],
+    facts: ['420+ commits since June 2026', '44 unit-test files and 53 browser tests'],
     link: { label: 'Read the Leftly case study', to: '/projects/leftly' },
     live: { label: 'Open the live web app', href: 'https://leftly.netlify.app' },
   },
