@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 export default function ResumeCTA({
   heading = 'Want the full resume?',
   description = 'A quick resume download is available if you want a fuller overview of my recruiting background and front-end work.',
-  resumeHref = '/resume.pdf',
+  resumeHref = '/Donavan_McGee_Resume.pdf',
   contactHref = '/contact',
 }) {
   return (
@@ -17,7 +17,6 @@ export default function ResumeCTA({
           </div>
 
           <div className="resume-cta-actions">
-            {/* Add the real resume PDF to the public folder later and keep this path updated. */}
             <a className="button button-primary" href={resumeHref}>
               Download Resume
             </a>

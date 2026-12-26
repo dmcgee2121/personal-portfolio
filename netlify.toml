@@ -17,6 +17,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# Phones open this as a contact to save instead of downloading a plain file.
+[[headers]]
+  for = "/donavan-mcgee.vcf"
+  [headers.values]
+    Content-Type = "text/vcard; charset=utf-8"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

@@ -1,5 +1,5 @@
 // Verified against the Slotzy and Leftly repositories (commit history, docs and package files)
-// on 2026-12-12. Do not add claims that those repositories do not support.
+// on 2026-12-26 (Slotzy through PR #126, Leftly through PR #163). Do not add claims that those repositories do not support.
 // Vision and problem statements are drafted from the product docs and are marked for CEO review.
 
 export const caseStudies = {
@@ -7,18 +7,18 @@ export const caseStudies = {
     slug: 'slotzy',
     name: 'Slotzy',
     tone: 'blue',
-    tagline: 'Online booking and business management for barbershops and other appointment-based businesses.',
-    status: { label: 'Staging pilot', tone: 'blue' },
+    tagline: 'Find a pro, pick a time, you’re booked. And a full day-runner for the shop.',
+    status: { label: 'Invite-only pilot', tone: 'blue' },
     statusSummary:
-      'Slotzy runs on a hosted staging stack and has been tested by a small, invite-only group of trusted testers with synthetic data. It has not launched publicly, takes no payments and is not on an app store.',
+      'Slotzy is in an invite-only pilot: new shops join with a code. Online deposits are built and working in Stripe’s test mode, but they are not switched on for real payments.',
     facts: [
       ['Started', 'Feb 2026'],
-      ['Commits', '440+'],
-      ['Tests', '9 Playwright spec files'],
-      ['Platforms', 'Web, installable PWA, Android shell'],
+      ['Commits', '620+'],
+      ['Automated tests', '300+ across server and phone screens'],
+      ['Platforms', 'Web, installable web app, Android build'],
     ],
     overview:
-      'Slotzy lets clients book an appointment from a shareable link or QR code without creating an account. Owners and staff run the day from a mobile-first dashboard with a calendar, services, team and shop settings. It started as a barbershop booking prototype and now supports several kinds of appointment business, including salons, tattoo studios, massage studios and nail salons.',
+      'Clients find a shop, choose a pro, a service and a time, and they’re booked, with no account needed. Owners and staff run the day from their phone: who’s next, walk-ins, hours, clients, team and earnings. It started as a barbershop booking prototype and now fits eight kinds of business, including hair, braids, nails, tattoo, massage, fitness and pet care.',
     problem:
       'Many barbers and small shops still run on texts, calls and manual scheduling. That means back-and-forth messages, double-booking risk, missed appointments and time lost managing the calendar by hand. Slotzy reduces that friction by giving clients a simple booking link while giving owners better operational tools.',
     audience: [
@@ -29,57 +29,73 @@ export const caseStudies = {
     ],
     vision:
       'Make booking as easy as sharing a link, and give small appointment businesses professional tools without forcing their customers to sign up for anything.',
+    recent: {
+      title: 'December was a big month.',
+      items: [
+        { title: 'A new home page', text: 'Search by city, browse eight kinds of business, and see who is open soonest. Returning clients see their next visit first.' },
+        { title: 'Booking, one step at a time', text: 'Pro, service, day, time, details, review. “Anyone available” finds whoever on the team is free.' },
+        { title: 'An app-style day for pros', text: 'A Today screen with the next client, walk-ins, one-tap time blocking, repeat visits and the week ahead.' },
+        { title: 'Emails that do the follow-up', text: 'Branded confirmations and reminders, review requests, a rebooking nudge and a Monday summary for owners.' },
+        { title: 'A waitlist for full days', text: 'Clients can join when a day is full and get an email when a time may have opened.' },
+        { title: 'Deposits through Stripe', text: 'Paying, refunds and moved visits all work in test mode. Real payments are not switched on.' },
+      ],
+    },
     featureGroups: [
       {
         title: 'For clients',
         items: [
+          'Search by city, map or kind of business, and save favorite shops',
           'Book from a shareable link or QR code, with no account',
-          'Numbered steps: choose a pro, a service, a day and time, then your details',
-          'Private manage link to view, cancel or reschedule an appointment',
-          'My Appointments on the client’s own phone, and calendar export',
-          'Shop pages with a photo header, work gallery and About tab; share and save',
-          'Per-business accent colors and business types',
+          'Service add-ons, and “anyone available” for team shops',
+          'Private link to move or cancel a visit',
+          'Optional sign-in with an emailed code, so saved shops and visits follow you',
+          'Waitlist when a day is full, plus reviews after a visit',
         ],
       },
       {
         title: 'For owners and staff',
         items: [
-          'Dashboard with today’s agenda and a guided setup checklist',
-          'Appointment calendar, walk-ins, Book again and client notes',
-          'Services with descriptions and photos',
-          'Team management with separate staff sign-ins',
-          'Weekly hours, time off, recurring blocks, buffers and a booking window',
-          'Email reminders 24 hours and 2 hours before appointments',
-          'CSV export, backup tools and self-serve account deletion',
+          'Today screen, calendar, walk-ins and repeat appointments',
+          'Services with photos, add-ons and lengths in hours and minutes',
+          'Team members with their own sign-ins, services and hours',
+          'Clients list with history, and earnings by service and person',
+          'Phone alerts for new, moved and cancelled bookings, with quiet hours',
+          'Reminder, review, rebooking and weekly summary emails',
         ],
       },
       {
         title: 'Platform',
         items: [
-          'Installable PWA with offline-aware service worker',
-          'Android app shell built with Capacitor, with haptic feedback',
-          'GitHub Actions workflows that build a test APK and a Play Store bundle (nothing is published yet)',
-          'Explore directory with map and location search for opted-in shops',
+          'Installable web app that copes with a weak connection',
+          'Android app built with Capacitor, with vibration and phone alerts',
+          'Separate test server and database for previews, so test bookings never reach real shops',
+          'Weekly database backup',
+          'Stripe deposits, in test mode',
         ],
       },
     ],
     stack: [
-      ['Front end', ['HTML', 'CSS', 'JavaScript (ES modules)', 'FullCalendar', 'PWA service worker']],
-      ['Back end', ['Node.js', 'Express', 'JWT auth', 'bcryptjs', 'nodemailer']],
+      ['Front end', ['HTML', 'CSS', 'JavaScript (ES modules)', 'PWA service worker']],
+      ['Back end', ['Node.js', 'Express', 'JWT auth', 'Email reminders', 'Stripe (test mode)', 'Firebase phone alerts']],
       ['Data and hosting', ['Supabase Postgres', 'Netlify (front end)', 'Render (API)']],
       ['Mobile', ['Capacitor 8', 'Android']],
       ['Quality', ['Playwright smoke, mobile and staging suites', 'GitHub Actions']],
     ],
     gallery: [
-      { src: '/images/case-studies/slotzy/shop.webp', title: 'Shop page', text: 'A client’s first view: shop header, business type, opening status and Book / About tabs.' },
-      { src: '/images/case-studies/slotzy/booking.webp', title: 'Booking flow', text: 'Numbered steps: choose a pro, a service and a day and time.' },
-      { src: '/images/case-studies/slotzy/details.webp', title: 'Client details', text: 'Only a name and a phone or email are needed. No account.' },
-      { src: '/images/case-studies/slotzy/confirmed.webp', title: 'Confirmation', text: 'A confirmation with a private link to manage, cancel or reschedule.' },
-      { src: '/images/case-studies/slotzy/owner-dashboard.webp', title: 'Owner dashboard', text: 'Today’s agenda, setup checklist and quick stats on the owner’s phone.' },
-      { src: '/images/case-studies/slotzy/owner-team.webp', title: 'Team', text: 'Owners manage team members, services and hours from one screen.' },
-      { src: '/images/case-studies/slotzy/owner-settings.webp', title: 'Business profile', text: 'Shop details, booking link and QR code, policies and branding.' },
+      { src: '/images/case-studies/slotzy/find-a-pro.webp', title: 'Home', text: 'Search by city, or start from the kind of business you need.' },
+      { src: '/images/case-studies/slotzy/explore.webp', title: 'Explore', text: 'Browse shops as a list or on a map, and save the ones you like.' },
+      { src: '/images/case-studies/slotzy/shop-page.webp', title: 'Shop page', text: 'Who they are, whether they’re open, and the next free time.' },
+      { src: '/images/case-studies/slotzy/pick-a-day.webp', title: 'Pick a day', text: 'Colors show which days are open, filling up or nearly full.' },
+      { src: '/images/case-studies/slotzy/pick-a-time.webp', title: 'Pick a time', text: 'Only times that really are free for that pro and service.' },
+      { src: '/images/case-studies/slotzy/review.webp', title: 'Review', text: 'Everything on one screen before you confirm.' },
+      { src: '/images/case-studies/slotzy/booked.webp', title: 'Booked', text: 'A confirmation, a calendar button and a private link to make changes.' },
+      { src: '/images/case-studies/slotzy/pro-today.webp', title: 'The shop’s day', text: 'The next client, quick actions and the week ahead.' },
+      { src: '/images/case-studies/slotzy/pro-clients.webp', title: 'Clients', text: 'Everyone who has booked, with their visits.' },
+      { src: '/images/case-studies/slotzy/pro-earnings.webp', title: 'Earnings', text: 'What’s been earned and what’s booked ahead.' },
+      { src: '/images/case-studies/slotzy/pro-team.webp', title: 'Team', text: 'Each person has their own sign-in, services and hours.' },
+      { src: '/images/case-studies/slotzy/pro-hours.webp', title: 'Hours', text: 'Weekly hours, days off and gaps between visits.' },
     ],
-    gallerySource: 'Captured from Slotzy’s built-in demo mode with sample data.',
+    gallerySource: 'Captured from the current build on December 26, 2026, with sample shops and clients.',
     milestones: [
       { date: 'Feb 2026', title: 'First commits', text: 'Started as a barbershop booking prototype.' },
       { date: 'Jun 2026', title: 'Pilot baseline', text: 'Audit, smoke tests and server hardening for pilot readiness.' },
@@ -88,13 +104,16 @@ export const caseStudies = {
       { date: 'Oct 7–18, 2026', title: 'Booking integrity', text: 'Atomic booking creation, rate limits and secure customer rescheduling.' },
       { date: 'Nov 16–21, 2026', title: 'Big product push', text: 'Email reminders, redesigned owner and client screens, work photos, shop pages, Explore with map and favorites, and an Android app shell.' },
       { date: 'Nov 22–28, 2026', title: 'Teams and hardening', text: 'Team management, booking-window and buffer rules, a security pass and native-feel polish.' },
-      { date: 'Dec 2, 2026', title: 'Release pipeline', text: 'A workflow that builds a Play Store bundle on demand. Nothing has been published.' },
+      { date: 'Dec 2, 2026', title: 'Release pipeline', text: 'A workflow that builds a Play Store bundle on demand.' },
+      { date: 'Dec 15–19, 2026', title: 'Client accounts and email', text: 'Optional sign-in, waitlist, reminders, review requests and a weekly summary for owners.' },
+      { date: 'Dec 20–22, 2026', title: 'App-style screens', text: 'Invite-only shop sign-up, phone alerts, step-by-step booking, add-ons and repeat visits.' },
+      { date: 'Dec 23–25, 2026', title: 'Deposits and a new home', text: 'Stripe deposits in test mode, and a redesigned home page.' },
     ],
     roadmap: {
-      done: ['Hosted staging foundation', 'Mobile pilot polish', 'Secure customer manage links', 'Trusted-tester pilot on staging'],
-      current: ['Product and brand polish', 'Closed-pilot feedback and hardening'],
-      next: ['Play Store packaging preparation', 'Production launch planning (a separate approval gate)'],
-      note: 'Roadmap phases follow the project’s own readiness documents. Production launch and app-store release have not been approved.',
+      done: ['Hosted app and database', 'Trusted-tester pilot', 'Client accounts, waitlist and emails', 'App-style redesign for clients and pros'],
+      current: ['Invite-only pilot with new shops joining by code', 'Polish from pilot feedback'],
+      next: ['Turn on real deposits', 'Google Play release', 'Wider launch after the pilot (a separate go or no-go decision)'],
+      note: 'Items under Next are plans, not shipped features.',
     },
     challenges: [
       {
@@ -113,9 +132,9 @@ export const caseStudies = {
         solution: 'A storage boundary with contract tests let Postgres replace the file store. Staging end-to-end tests refuse to run against anything that isn’t staging.',
       },
       {
-        title: 'Protecting public endpoints on small infrastructure',
-        problem: 'A public booking page invites abuse, and the free-tier API host sleeps when idle.',
-        solution: 'Rate limits including a shared limiter that fails closed, request-size limits and a security pass. The booking page tells clients when the server is waking up.',
+        title: 'Taking a deposit without losing the slot',
+        problem: 'A client can pay late, walk away or cancel, and someone else may want the same time.',
+        solution: 'The time is held for 31 minutes while the client pays on Stripe’s page. Nothing is booked until the deposit clears, and a payment that arrives too late is refunded if the time is gone.',
       },
       {
         title: 'Time zones',
@@ -123,20 +142,15 @@ export const caseStudies = {
         solution: 'The booking window is counted in calendar days in the barber’s time zone, and reminder emails use the shop’s time zone.',
       },
     ],
-    highlight: {
-      eyebrow: 'Discovery',
-      title: 'Explore: a directory of local shops.',
-      text: 'Shops can opt in to be listed and add a map location. Clients then use an Explore page to find them with “Near me” or a city or ZIP search, switch between list and map views, and save favorites with a heart. Saved shops are collected under a Saved filter and on the client’s profile. Explore needs the live API, so it is not part of the demo-mode walkthrough below.',
-    },
     video: {
-      mp4: '/video/slotzy-walkthrough.mp4',
-      webm: '/video/slotzy-walkthrough.webm',
-      poster: '/video/slotzy-walkthrough-poster.webp',
+      mp4: '/video/slotzy-booking-tour.mp4',
+      webm: '/video/slotzy-booking-tour.webm',
+      poster: '/video/slotzy-booking-tour-poster.webp',
       caption:
-        'A 40-second walkthrough recorded in demo mode with sample data: a client books an appointment, then the owner’s dashboard and team screens. No narration.',
+        'A 33-second silent walkthrough of the current app with sample data: a client books an appointment, then the owner’s day, clients, earnings and team.',
     },
     demoNote:
-      'Slotzy is in a closed pilot, so there is no public live demo. The walkthrough above is the best way to see it.',
+      'Slotzy is in an invite-only pilot. This video and the mini version above are the best ways to see it.',
   },
 
   leftly: {
@@ -149,8 +163,8 @@ export const caseStudies = {
       'The web app is live. An Android 1.0.0 build exists and has passed testing on a physical Samsung phone. Google Play submission and the required closed test have not started yet.',
     facts: [
       ['Started', 'Jun 2026'],
-      ['Commits', '410+'],
-      ['Tests', '41 unit-test files, 47 browser tests'],
+      ['Commits', '420+'],
+      ['Automated tests', '44 unit-test files, 53 browser tests'],
       ['Platforms', 'Web, installable PWA, Android'],
     ],
     overview:
@@ -164,6 +178,15 @@ export const caseStudies = {
     ],
     vision:
       'A calm, private budgeting tool that is simple enough to use every payday, free for everyday budgeting, with one optional paid tier for planning features.',
+    recent: {
+      title: 'Clearer, calmer, easier to use.',
+      items: [
+        { title: 'Reads like a paycheck', text: 'The Overview is now one sheet: money in, money out and what’s left over.' },
+        { title: 'One Money Out list', text: 'Bills, spending and subscriptions in one place. Tick a bill when it’s paid.' },
+        { title: 'Next paycheck, step by step', text: 'Starting a new pay period is a short guided flow instead of one long form.' },
+        { title: 'Made for more people', text: 'An accessibility pass for contrast, tap sizes, keypads and screen readers, with tests that keep it that way.' },
+      ],
+    },
     featureGroups: [
       {
         title: 'Everyday budgeting (free)',
@@ -218,6 +241,7 @@ export const caseStudies = {
       { date: 'Nov 20–22, 2026', title: 'Version 1.0.0', text: 'Roadmap approved, cloud backup hidden for launch, and the Android build passed testing on a physical Samsung phone.' },
       { date: 'Nov 30, 2026', title: 'Simplify pass', text: 'Compact lists, slide-up forms and Undo, plus refreshed store screenshots.' },
       { date: 'Dec 2026', title: 'Redesign and Plus foundation', text: 'Overview reads like a paycheck sheet, a single Money Out list, step-by-step next paycheck, stronger data safety, and the Plus entitlement foundation.' },
+      { date: 'Dec 11–12, 2026', title: 'Accessibility pass', text: 'Stronger contrast, bigger tap targets, proper keypads and screen-reader labels, checked by automated tests.' },
     ],
     roadmap: {
       done: ['Polish, data safety and simplify phases', 'Version 1.0.0 Android build', 'Physical-device test pass'],

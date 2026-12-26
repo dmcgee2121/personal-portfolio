@@ -18,7 +18,7 @@ export const techGroups = [
     id: 'backend',
     label: 'Back end and data',
     blurb: 'Servers, databases and sign-in.',
-    items: ['Node.js', 'Express', 'Supabase Postgres', 'JWT authentication', 'Email with nodemailer'],
+    items: ['Node.js', 'Express', 'Supabase Postgres', 'JWT authentication', 'Email with nodemailer', 'Stripe (test mode)'],
     usedIn: ['Slotzy', 'Leftly (optional cloud backup)'],
   },
   {

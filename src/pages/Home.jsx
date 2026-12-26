@@ -1,22 +1,17 @@
+import { Link } from 'react-router-dom'
 import Hero from '../components/Hero/index.jsx'
 import SectionTitle from '../components/SectionTitle/index.jsx'
 import ProjectCard from '../components/ProjectCard/index.jsx'
 import ContactCTA from '../components/ContactCTA/index.jsx'
 import ProductSpotlight from '../components/ProductSpotlight/index.jsx'
 import Lifecycle from '../components/Lifecycle/index.jsx'
+import CountUp from '../components/CountUp/index.jsx'
+import TryIt from '../components/TryIt/index.jsx'
 import Reveal from '../components/Reveal/index.jsx'
 import { products } from '../data/products.js'
 import { projects } from '../data/projects.js'
-import { career, educationLine } from '../data/career.js'
+import { career } from '../data/career.js'
 import ResumeCTA from '../components/ResumeCTA/index.jsx'
-
-const contactLinks = [
-  {
-    label: 'LinkedIn',
-    value: 'www.linkedin.com/in/donavan-mcgee-11457075',
-    href: 'https://www.linkedin.com/in/donavan-mcgee-11457075',
-  },
-]
 
 // Earlier work stays visible, but as supporting history rather than the headline.
 const previousWork = projects.filter((p) => ['shopora', 'quickbite'].includes(p.slug))
@@ -38,6 +33,17 @@ function Home() {
               <ProductSpotlight key={product.slug} product={product} reverse={i % 2 === 1} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="content-section" id="try">
+        <div className="site-container">
+          <SectionTitle
+            eyebrow="Try it"
+            title="Tap around for yourself."
+            description="A small working taste of the problem each product solves."
+          />
+          <TryIt />
         </div>
       </section>
 
@@ -74,13 +80,13 @@ function Home() {
               ['200+', 'employees trained, and 100+ new hires onboarded monthly, as a training supervisor'],
             ].map(([figure, text], i) => (
               <Reveal key={figure} className="card stat-card" delay={i * 80}>
-                <p className="stat-figure">{figure}</p>
+                <p className="stat-figure"><CountUp text={figure} /></p>
                 <p>{text}</p>
               </Reveal>
             ))}
           </div>
-          <ol className="timeline" aria-label="Professional timeline">
-            {career.map((item, i) => (
+          <ol className="timeline" aria-label="Recent roles">
+            {career.slice(0, 2).map((item, i) => (
               <Reveal as="li" key={`${item.org}-${item.role}`} className="timeline-item" delay={i * 60}>
                 <p className="timeline-dates">{item.dates}</p>
                 <h3>{item.role}</h3>
@@ -89,7 +95,9 @@ function Home() {
               </Reveal>
             ))}
           </ol>
-          <p className="timeline-edu">{educationLine}</p>
+          <p className="timeline-edu">
+            <Link className="text-link" to="/experience">See my full work history</Link>
+          </p>
           <div className="section-grid section-grid-three">
             {[
               ['Understanding people', 'Recruiting means listening closely to what someone actually needs. I bring that to customer problems and product decisions.'],
@@ -126,7 +134,7 @@ function Home() {
         resumeHref="/Donavan_McGee_Resume.pdf"
       />
 
-      <ContactCTA email="dmcgee2121@gmail.com" links={contactLinks} />
+      <ContactCTA />
     </>
   )
 }

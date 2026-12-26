@@ -24,15 +24,18 @@ export default function ProjectCard({
         to={caseStudyUrl}
         aria-label={`View ${title} case study`}
       >
-        <div className="project-media" aria-hidden="true">
+        <div className={`project-media${image?.src ? ' project-media-shot' : ''}`} aria-hidden="true">
+          {image?.src ? <img src={image.src} alt="" width="800" height="500" loading="lazy" decoding="async" /> : null}
           <div className="project-media-top">
             <span className="project-type-badge">{type}</span>
             {featured ? <span className="project-featured-badge">Featured</span> : null}
           </div>
-          <div className="project-media-copy">
-            <p className="project-media-label">{image?.label}</p>
-            <strong>{image?.accent}</strong>
-          </div>
+          {image?.src ? null : (
+            <div className="project-media-copy">
+              <p className="project-media-label">{image?.label}</p>
+              <strong>{image?.accent}</strong>
+            </div>
+          )}
         </div>
 
         <div className="project-header">

@@ -2,16 +2,18 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import SectionTitle from '../components/SectionTitle/index.jsx'
 import ResumeCTA from '../components/ResumeCTA/index.jsx'
+import ContactCard from '../components/ContactCard/index.jsx'
+import { site } from '../data/site.js'
 import useDocumentMeta from '../hooks/useDocumentMeta.js'
 
-const EMAIL = 'dmcgee2121@gmail.com'
+const EMAIL = site.email
 
 const contactDetails = [
   { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/donavan-mcgee-11457075',
-    href: 'https://www.linkedin.com/in/donavan-mcgee-11457075',
+    value: site.linkedin.label,
+    href: site.linkedin.href,
   },
   { label: 'Best for', value: 'Questions about Slotzy or Leftly, collaborations, and conversations about recruiting, HR operations and product work' },
 ]
@@ -57,6 +59,10 @@ function Contact() {
             description="Whether it’s about Slotzy, Leftly, a collaboration or an opportunity, I’d like to hear from you."
           />
         </header>
+
+        <section aria-label="Digital business card">
+          <ContactCard />
+        </section>
 
         <section className="contact-details" aria-label="Contact details">
           {contactDetails.map((item) => (

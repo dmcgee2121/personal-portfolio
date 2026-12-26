@@ -8,19 +8,19 @@ export const projects = [
     status: 'Pre-launch · web app live',
     type: 'Finance',
     featured: true,
-    image: { label: 'Paycheck budgeting', accent: 'Flagship Product' },
+    image: { src: '/images/case-studies/leftly/desktop.webp' },
     actions: [{ label: 'View Case Study', type: 'internal', url: '/projects/leftly' }],
   },
   {
     slug: 'slotzy',
     title: 'Slotzy — Booking & Business Platform',
     description:
-      'Online booking for barbershops and appointment-based businesses: no-account client booking, private manage links, and a mobile-first owner dashboard.',
+      'Booking for barbers, hair, nails and other appointment businesses. Clients book without an account, and the shop runs its day from a phone.',
     tags: ['JavaScript', 'Node.js', 'Supabase'],
-    status: 'Staging pilot',
+    status: 'Invite-only pilot',
     type: 'Booking',
     featured: true,
-    image: { label: 'Booking and business management', accent: 'Flagship Product' },
+    image: { src: '/images/products/slotzy-today-desktop.webp' },
     actions: [{ label: 'View Case Study', type: 'internal', url: '/projects/slotzy' }],
   },
   {
@@ -32,10 +32,7 @@ export const projects = [
     status: 'Deployed portfolio/demo project. Active development and polish ongoing.',
     type: 'Ecommerce',
     featured: true,
-    image: {
-      label: 'Storefront and admin workflows',
-      accent: 'Anchor Project',
-    },
+    image: { src: '/images/projects/shopora/cover.webp' },
     actions: [
       {
         label: 'View Case Study',
