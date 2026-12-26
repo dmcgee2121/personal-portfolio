@@ -75,27 +75,6 @@ export const projects = [
       },
     ],
   },
-  {
-    slug: 'personal-portfolio',
-    title: 'Personal Portfolio',
-    description:
-      'A supporting React and Vite site system built to organize professional experience, project case studies, and employer-facing contact paths.',
-    tags: ['Portfolio System', 'React', 'Vite'],
-    status: 'Supporting Project / In Progress',
-    type: 'Portfolio',
-    featured: false,
-    image: {
-      label: 'Portfolio case study system',
-      accent: 'Supporting Project',
-    },
-    actions: [
-      {
-        label: 'View Case Study',
-        type: 'internal',
-        url: '/projects/personal-portfolio',
-      },
-    ],
-  },
 ]
 
 export const projectTypes = ['All', ...new Set(projects.map((project) => project.type))]

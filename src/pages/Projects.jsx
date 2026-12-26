@@ -1,18 +1,22 @@
 import { useMemo, useState } from 'react'
 import SectionTitle from '../components/SectionTitle/index.jsx'
 import ProjectCard from '../components/ProjectCard/index.jsx'
+import useDocumentMeta from '../hooks/useDocumentMeta.js'
 import { projects, projectTypes } from '../data/projects.js'
 
 function Projects() {
+  useDocumentMeta(
+    'Projects | Donavan McGee',
+    'Flagship products Slotzy and Leftly, plus earlier projects Shopora and QuickBite.',
+  )
   const [activeType, setActiveType] = useState('All')
 
-  const filteredProjects = useMemo(() => {
-    if (activeType === 'All') {
-      return projects
-    }
-
-    return projects.filter((project) => project.type === activeType)
-  }, [activeType])
+  const filtered = useMemo(
+    () => (activeType === 'All' ? projects : projects.filter((p) => p.type === activeType)),
+    [activeType],
+  )
+  const flagship = filtered.filter((p) => ['slotzy', 'leftly'].includes(p.slug))
+  const previous = filtered.filter((p) => !['slotzy', 'leftly'].includes(p.slug))
 
   return (
     <section className="page-hero page-hero-projects">
@@ -20,25 +24,17 @@ function Projects() {
         <div className="projects-intro">
           <SectionTitle
             eyebrow="Projects"
-            title="Selected projects and concepts."
-            description="Slotzy and ShopOra are the two anchor projects, followed by QuickBite (Coming Soon) and the supporting Personal Portfolio build."
+            title="Products and earlier work."
+            description="Slotzy and Leftly are the products I’m building now. Earlier projects are where I started."
           />
-
-          <article className="card page-card projects-summary">
-            <p className="card-label">Portfolio preview</p>
-            <h3>Two featured builds with active supporting concepts.</h3>
-            <p>
-              Slotzy and ShopOra lead the portfolio right now while QuickBite and
-              Personal Portfolio continue to evolve.
-            </p>
-          </article>
         </div>
 
-        <div className="project-filters" role="tablist" aria-label="Project types">
+        <div className="project-filters" role="group" aria-label="Filter by project type">
           {projectTypes.map((type) => (
             <button
               key={type}
               type="button"
+              aria-pressed={activeType === type}
               className={`filter-button${activeType === type ? ' filter-button-active' : ''}`}
               onClick={() => setActiveType(type)}
             >
@@ -47,11 +43,27 @@ function Projects() {
           ))}
         </div>
 
-        <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.slug} {...project} />
-          ))}
-        </div>
+        {flagship.length ? (
+          <>
+            <h2 className="projects-group-title">Flagship products</h2>
+            <div className="projects-grid">
+              {flagship.map((project) => (
+                <ProjectCard key={project.slug} {...project} />
+              ))}
+            </div>
+          </>
+        ) : null}
+
+        {previous.length ? (
+          <>
+            <h2 className="projects-group-title">Previous work</h2>
+            <div className="projects-grid">
+              {previous.map((project) => (
+                <ProjectCard key={project.slug} {...project} featured={false} />
+              ))}
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   )

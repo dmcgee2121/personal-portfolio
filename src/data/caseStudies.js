@@ -123,6 +123,11 @@ export const caseStudies = {
         solution: 'The booking window is counted in calendar days in the barber’s time zone, and reminder emails use the shop’s time zone.',
       },
     ],
+    highlight: {
+      eyebrow: 'Discovery',
+      title: 'Explore: a directory of local shops.',
+      text: 'Shops can opt in to be listed and add a map location. Clients then use an Explore page to find them with “Near me” or a city or ZIP search, switch between list and map views, and save favorites with a heart. Saved shops are collected under a Saved filter and on the client’s profile. Explore needs the live API, so it is not part of the demo-mode walkthrough below.',
+    },
     video: {
       mp4: '/video/slotzy-walkthrough.mp4',
       webm: '/video/slotzy-walkthrough.webm',
@@ -252,6 +257,14 @@ export const caseStudies = {
         solution: 'Capacitor wraps the same React app, with native-specific build modes, Android backup exclusions and fixes for overflow on small screens.',
       },
     ],
+    video: {
+      mp4: '/video/leftly-walkthrough.mp4',
+      webm: '/video/leftly-walkthrough.webm',
+      poster: '/video/leftly-walkthrough-poster.webp',
+      caption:
+        'A 41-second silent walkthrough recorded with Leftly’s built-in demo data: Overview, marking a bill paid, adding an expense, plans, and repeating items.',
+    },
+    demoNote: 'All numbers are sample data. The live web app is linked below if you want to try it yourself.',
     live: {
       href: 'https://leftly.netlify.app',
       label: 'Open the live web app',

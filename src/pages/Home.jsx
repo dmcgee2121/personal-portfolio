@@ -7,7 +7,7 @@ import Lifecycle from '../components/Lifecycle/index.jsx'
 import Reveal from '../components/Reveal/index.jsx'
 import { products } from '../data/products.js'
 import { projects } from '../data/projects.js'
-import { career, education } from '../data/career.js'
+import { career, educationLine } from '../data/career.js'
 import ResumeCTA from '../components/ResumeCTA/index.jsx'
 
 const contactLinks = [
@@ -89,7 +89,7 @@ function Home() {
               </Reveal>
             ))}
           </ol>
-          <p className="timeline-edu">{education}</p>
+          <p className="timeline-edu">{educationLine}</p>
           <div className="section-grid section-grid-three">
             {[
               ['Understanding people', 'Recruiting means listening closely to what someone actually needs. I bring that to customer problems and product decisions.'],
